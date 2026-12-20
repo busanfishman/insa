@@ -1841,7 +1841,7 @@ const HR_G = {adm:'교육행정·사무운영', fac:'시설관리·건축·기�
 function hrSide(L){ const n=L.reduce((a,x)=>a+x[1],0); return n?`<b>${n}명</b> (${L.map(([k,v])=>esc(k)+(v>1?' '+v:'')).join(', ')})`:'<b>0명</b>'; }
 function hrHtml(i, both){
   const h=HR[i.n]; if(!h) return '';
-  const gs=(both?['adm','fac','oth']:[S.mode]).filter(g=>h[g]);
+  const gs=(both?['adm','fac','oth']:[S.mode,...['adm','fac','oth'].filter(g=>g!==S.mode)]).filter(g=>h[g]);
   if(!gs.length) return '';
   const part=g=>`${both||gs.length>1?esc(HR_G[g])+' · ':''}IN ${hrSide(h[g][0])} · OUT ${hrSide(h[g][1])}`;
   return `<div class="works"><p><span class="tk">발령</span>${gs.map(part).join('<br>')}</p></div>`;
