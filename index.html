@@ -1242,7 +1242,7 @@ footer p{margin:.2em 0;max-width:80ch}
   <div class="wrap">
     <p>원자료: 부산광역시교육청 「[3차] 2027. 1. 1.자 6급 이하 전보대상 기관 현황」 (교육행정·사무운영 / 시설관리·건축운영·기계운영 / 그 외 직렬(전보점수 미적용 직렬)). 교육청 공식 서비스가 아닌 개인 참고용 정리본입니다.</p>
     <p>학교 위치: 공공데이터포털 「전국초중등학교위치표준데이터」(2026. 10. 1. 기준). 이 자료에 없는 특수학교·유치원·도서관·직속기관 등은 카카오맵 장소 검색으로 확인한 좌표이고, 본청·교육지원청 부서는 해당 청사 위치로 표시합니다(중등교육과의 시설관리 결원은 해운대영어교육거점센터 위치). 학급수·개교일·학생·교원수·학교회계 결산: 학교알리미 공시자료. 학급수는 「학년별·학급별 학생수」 2026학년도 공시(특수학급 포함, 도서관·직속기관 제외). 유치원 학급수·개원일·원아·교원수: 유치원알리미 Open API(2026년 2차 공시). 도시철도역: 국가철도공단 「전국도시철도역사정보표준데이터」(2026. 6. 30. 기준, 부산 1~4호선·동해선·부산김해경전철). 버스 정류장: 부산광역시 버스정보시스템 Open API(2026. 12. 1. 조회). 역·정류장 거리는 직선거리이고, 도보 시간은 직선거리×1.3을 분속 70m로 나눈 어림값입니다. 맞은편 정류장처럼 이름이 같은 정류장은 1곳으로 셌습니다. 버스 노선: 부산광역시 버스정보시스템 Open API(2026. 12. 1. 조회, 시내·급행·심야·마을버스 291개 노선). 반경 300m 안 정류장에 서는 노선을 모았으며, 실제 운행은 부산버스 앱으로 확인하세요. 남녀공학 구분: NEIS 교육정보 개방포털 「학교기본정보」(2026. 11. 2. 내려받음). 구·군 경계: 통계청 2018 행정구역(southkorea-maps). 바탕지도: © OpenStreetMap contributors. 도로 기준 시간: <a href="https://routing.openstreetmap.de/about.html" target="_blank" rel="noopener">FOSSGIS 경로 계산 서버</a>(OSRM, © OpenStreetMap contributors · <a href="https://www.openstreetmap.org/fixthemap" target="_blank" rel="noopener">지도 오류 알리기</a>). "카카오맵"·"길찾기" 버튼은 카카오맵 사이트를 새 탭으로 엽니다.</p>
-    <p>인사발령: 2027. 1. 1.자 지방공무원 인사발령을 기관별로 들어오고 나간 인원을 급수·직렬별로만 셌습니다. 이름, 어디서 왔고 어디로 갔는지, 휴직·퇴직 같은 사유는 넣지 않았습니다(나감에는 휴직·퇴직 등도 포함). 교육지원청으로 발령되어 학교가 아직 정해지지 않은 인원(서부 38명, 남부 48명, 북부 66명, 동래 44명, 해운대 55명)은 학교별 들어옴에 들어가지 않으니, 학교별 최종 배치는 각 교육지원청 발령을 확인하세요.</p>
+    <p>인사발령: 2027. 1. 1.자 지방공무원 인사발령을 기관별로 들어오고(IN) 나간(OUT) 인원을 급수·직렬별로만 셌습니다. 이름, 어디서 왔고 어디로 갔는지, 휴직·퇴직 같은 사유는 넣지 않았습니다(OUT에는 휴직·퇴직 등도 포함). 교육지원청으로 발령되어 학교가 아직 정해지지 않은 인원(서부 38명, 남부 48명, 북부 66명, 동래 44명, 해운대 55명)은 학교별 IN에 들어가지 않으니, 학교별 최종 배치는 각 교육지원청 발령을 확인하세요.</p>
     <p>시설공사: 조달청 「나라장터 계약정보서비스」(공공데이터포털 Open API), 나라장터 계약정보 2026. 12. 1. 수집. 2021년 이후 계약 중 부가세 포함 계약금액 2,200만 원 초과만 담았습니다. 학교가 직접 계약한 건은 수요기관으로, 교육청·교육지원청이 발주한 건은 공사명에 기관 이름이 들어간 계약만 연결하므로 빠진 공사가 있을 수 있습니다. 착공이 다음 달 이후면 예정, 준공일이 오늘 이후면 진행중으로 표시하며 실제 현장 상황과 다를 수 있고, 여러 기관을 묶은 계약은 전체 금액입니다.</p>
     <p id="statsNote" hidden>이 사이트는 방문 통계 서비스(GoatCounter)로 방문 수와 어떤 기관이 조회됐는지만 집계해요. 쿠키를 쓰지 않고, 입력한 주소·위치 등 개인을 알아볼 수 있는 정보는 보내지 않아요.</p>
     <p>3차 자료 이후에도 정원조정·휴직 등으로 실제 전보대상 기관은 달라질 수 있으니, 전보내신서 제출(11. 18.) 전 최종 공문을 꼭 확인하세요.</p>
@@ -1838,13 +1838,13 @@ function worksSummary(i){
   return `${part('진행중')}${part('예정')}2021년 이후 <b>${W.length}</b>건`;
 }
 const HR_G = {adm:'교육행정·사무운영', fac:'시설관리·건축·기계운영', oth:'그 외 직렬'};
-function hrSide(L){ const n=L.reduce((a,x)=>a+x[1],0); return n?`<b>${n}</b> <small>(${L.map(([k,v])=>esc(k)+(v>1?' '+v:'')).join(', ')})</small>`:'<b>0</b>'; }
+function hrSide(L){ const n=L.reduce((a,x)=>a+x[1],0); return n?`<b>${n}명</b> (${L.map(([k,v])=>esc(k)+(v>1?' '+v:'')).join(', ')})`:'<b>0명</b>'; }
 function hrHtml(i, both){
   const h=HR[i.n]; if(!h) return '';
   const gs=(both?['adm','fac','oth']:[S.mode]).filter(g=>h[g]);
   if(!gs.length) return '';
-  const part=g=>`${both||gs.length>1?esc(HR_G[g])+' · ':''}들어옴 ${hrSide(h[g][0])} · 나감 ${hrSide(h[g][1])}`;
-  return `<div class="works"><p><span class="tk">발령</span>1. 1.자 ${gs.map(part).join('<br>')}</p></div>`;
+  const part=g=>`${both||gs.length>1?esc(HR_G[g])+' · ':''}IN ${hrSide(h[g][0])} · OUT ${hrSide(h[g][1])}`;
+  return `<div class="works"><p><span class="tk">발령</span>${gs.map(part).join('<br>')}</p></div>`;
 }
 function worksHtml(i){
   if(!hasWorksData(i)) return '';
@@ -1947,7 +1947,7 @@ function compareHtml(list){
     ['남녀공학', i=>NB[i.n]?{c:'남녀공학',m:'남학교',f:'여학교'}[NB[i.n]]:'—', {skipIfAllEmpty:true}],
     ['교육행정·사무운영', i=>i.adm.length?i.adm.map(p=>`<span class="cslot">${esc(p.g)}${p.p?' '+esc(p.p):''} <small>${esc(p.r||'')}</small></span>`).join(''):'—'],
     ['시설관리 등 결원', i=>i.fac?`${i.fac}명${i.facR.length?`<small>${esc(i.facR.join(', '))}</small>`:''}`:'—'],
-    ['1. 1.자 발령', i=>{const h=HR[i.n]; return h?Object.keys(HR_G).filter(g=>h[g]).map(g=>`${HR_G[g]}: 들어옴 ${hrSide(h[g][0])} · 나감 ${hrSide(h[g][1])}`).join('<br>'):'—';}, {skipIfAllEmpty:true}],
+    ['1. 1.자 발령', i=>{const h=HR[i.n]; return h?Object.keys(HR_G).filter(g=>h[g]).map(g=>`${HR_G[g]}: IN ${hrSide(h[g][0])} · OUT ${hrSide(h[g][1])}`).join('<br>'):'—';}, {skipIfAllEmpty:true}],
     ['시설공사', i=>hasWorksData(i)?worksSummary(i):'—'],
     ['그 외 직렬', i=>i.oth.length?i.oth.map(p=>`<span class="cslot">${esc(p.g)} ${esc(p.j)}${p.r?` <small>${esc(p.r)}</small>`:''}</span>`).join(''):'—', {skipIfAllEmpty:true}],
     ['학급', i=>CLS[i.n]?`${CLS[i.n].t}학급`:'—', {val:i=>CLS[i.n]?CLS[i.n].t:null}],
