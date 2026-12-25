@@ -895,7 +895,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .works{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
 .hrw p{display:flex;align-items:baseline;margin:0}
 .hrw p+p{margin-top:4px}
-.works.hrw .tk{flex:none;min-width:5.6em}
+.works.hrw .tk{flex:none}
 .works b{color:var(--ink);font-weight:600}
 .works .on{color:var(--warn);font-weight:700}
 .wl{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:5px}
@@ -904,7 +904,7 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .wl .ws.on{background:var(--warn-soft);color:var(--warn)}
 .wl small{grid-column:2;color:var(--muted);font-size:11.5px;font-variant-numeric:tabular-nums}
 .wl .wc{font-weight:600}
-.transit .tk,.works .tk{display:inline-block;min-width:2.6em;margin-right:6px;font-size:11px;font-weight:600;text-align:center;padding:0 5px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.transit .tk,.works .tk{display:inline-block;box-sizing:border-box;min-width:6.4em;white-space:nowrap;margin-right:6px;font-size:11px;font-weight:600;text-align:center;padding:0 5px;border-radius:5px;background:var(--sunk);color:var(--muted)}
 .coedu{font-size:11.5px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--ink)}
 .slots{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .slot{display:flex;align-items:baseline;gap:8px;font-size:13.5px;padding:5px 8px;border-radius:7px;background:var(--sunk)}
@@ -1862,13 +1862,13 @@ function transitHtml(i){
   const [k,m,bus,rs,vs]=t, s=STN[k];
   const fm=v=>v<1000?`${v}m`:`${(v/1000).toFixed(1)}km`;
   const stn = m<=2000
-    ? `<span class="tk">역</span><b>${esc(s[0])}</b> <span class="ln">${esc(s[1])}</span> ${fm(m)} · 도보 약 ${Math.max(1,Math.round(m*1.3/70))}분`
-    : `<span class="tk">역</span>도시철도역 2km 넘게 떨어짐`;
+    ? `<span class="tk">지하철역</span><b>${esc(s[0])}</b> <span class="ln">${esc(s[1])}</span> ${fm(m)} · 도보 약 ${Math.max(1,Math.round(m*1.3/70))}분`
+    : `<span class="tk">지하철역</span>도시철도역 2km 넘게 떨어짐`;
   const chips=a=>a.map(r=>`<span class="rt">${esc(r)}</span>`).join('');
   const routes = (rs.length||vs.length)
     ? `<details class="busd"><summary>버스 <b>${rs.length+vs.length}</b>개 노선 보기</summary>${rs.length?`<span class="rtg">시내버스 ${rs.length}</span><span class="rts">${chips(rs)}</span>`:''}${vs.length?`<span class="rtg">마을버스 ${vs.length}</span><span class="rts vil">${chips(vs)}</span>`:''}</details>`
     : `<span class="nort">· 지나는 버스 노선 없음</span>`;
-  return `<div class="transit"><p>${stn}</p><p><span class="tk">버스</span>반경 300m 안 정류장 <b>${bus}</b>곳 ${routes}</p></div>`;
+  return `<div class="transit"><p>${stn}</p><p><span class="tk">버스정류장</span>반경 300m 안 정류장 <b>${bus}</b>곳 ${routes}</p></div>`;
 }
 function infoHtml(i){
   const f=INF[i.n]; if(!f) return '';
