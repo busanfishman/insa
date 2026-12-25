@@ -867,6 +867,8 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:8px;align-content:start;min-width:0}
 .card-top{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
 .card h3{margin:0;font-size:16px;line-height:1.35;font-weight:700}
+.card-top h3{flex:1;min-width:0}
+.clsn{flex:none;white-space:nowrap;font-size:13.5px;font-weight:700;line-height:1.5;color:var(--ink);background:var(--sunk);padding:1px 8px;border-radius:6px}
 .star{border:0;background:none;padding:2px;color:var(--line);line-height:0;flex:none}
 .star svg{width:22px;height:22px}
 .star[aria-pressed="true"]{color:var(--accent)}
@@ -1823,7 +1825,7 @@ function clsHtml(i){
   let parts;
   if(c.sp) parts=c.sp.map(([k,v])=>`${SPN[k]||k} ${v}`);
   else { parts=c.g.map((v,k)=>v?`${k+1}학년 ${v}`:'').filter(Boolean); if(c.s) parts.push(`특수 ${c.s}`); }
-  return `<p class="clsline"><b>${c.t}학급</b></p>`;
+  return `<span class="clsn">${c.t}학급</span>`;
 }
 const TODAY = (()=>{const d=new Date(Date.now()+9*3600e3); return d.toISOString().slice(0,10);})();
 const WCAT = [['공간재구조화',/공간재구조화|그린스마트|공간혁신/],['체육관·강당',/체육관|강당|다목적/],['신·증·개축',/증축|개축|신축|리모델링|교사동|이전/],['석면',/석면/],['냉난방',/냉난방|냉방|난방|공조/],['화장실',/화장실/],['방수·외벽·창호',/방수|외벽|외부|창호|지붕|도장/],['운동장',/운동장|트랙|인조잔디|마사토/],['급식실',/급식/],['전기·소방·통신',/전기|소방|통신|승강기|엘리베이터|CCTV|수변전/]];
@@ -1911,8 +1913,8 @@ function card(i, res, both, inPop){
     if(i.oth.length) body+=`<p class="also">그 외 직렬 ${i.oth.length}자리도 있어요</p>`;
   }
   const extra = i.extra.length?`<p class="note">※ ${esc(i.extra.join(' / '))}</p>`:'';
-  return `<article class="card"><div class="card-top"><h3>${esc(i.n)}</h3><button type="button" class="star" data-n="${esc(i.n)}" aria-pressed="${fav.has(i.n)}" aria-label="${esc(i.n)} 관심 기관 ${fav.has(i.n)?'해제':'추가'}">${STAR}</button></div>
-    <div class="meta"><span class="office" style="--c:${oc(i.o)}">${i.o==='본청'?'본청':i.o+'교육지원청'}</span><span>${esc(i.t)}</span>${NB[i.n]?`<span class="coedu">${{c:'남녀공학',m:'남학교',f:'여학교'}[NB[i.n]]}</span>`:''}${flagsHtml(i)}</div>${diffHtml(i,both)}${hrHtml(i,both)}${clsHtml(i)}${transitHtml(i)}${worksHtml(i)}${distHtml(i)}${body}${extra}${actionsHtml(i,inPop||both)}${infoHtml(i)}</article>`;
+  return `<article class="card"><div class="card-top"><h3>${esc(i.n)}</h3>${clsHtml(i)}<button type="button" class="star" data-n="${esc(i.n)}" aria-pressed="${fav.has(i.n)}" aria-label="${esc(i.n)} 관심 기관 ${fav.has(i.n)?'해제':'추가'}">${STAR}</button></div>
+    <div class="meta"><span class="office" style="--c:${oc(i.o)}">${i.o==='본청'?'본청':i.o+'교육지원청'}</span><span>${esc(i.t)}</span>${NB[i.n]?`<span class="coedu">${{c:'남녀공학',m:'남학교',f:'여학교'}[NB[i.n]]}</span>`:''}${flagsHtml(i)}</div>${diffHtml(i,both)}${hrHtml(i,both)}${transitHtml(i)}${worksHtml(i)}${distHtml(i)}${body}${extra}${actionsHtml(i,inPop||both)}${infoHtml(i)}</article>`;
 }
 function renderList(){
   let rows = DATA.map(i=>test(i)).filter(Boolean);
