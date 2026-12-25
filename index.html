@@ -893,6 +893,9 @@ select{background:var(--surface);border:1px solid var(--line);border-radius:8px;
 .transit b{color:var(--ink);font-weight:600}
 .transit .ln{font-size:11.5px}
 .works{margin:0;font-size:12.5px;color:var(--muted);line-height:1.7}
+.hrw p{display:flex;align-items:baseline;margin:0}
+.hrw p+p{margin-top:4px}
+.hrw .tk{flex:none;min-width:5.6em}
 .works b{color:var(--ink);font-weight:600}
 .works .on{color:var(--warn);font-weight:700}
 .wl{list-style:none;margin:6px 0 2px;padding:0;display:grid;gap:5px}
@@ -1839,12 +1842,14 @@ function worksSummary(i){
 }
 const HR_G = {adm:'교육행정·사무운영', fac:'시설관리·건축·기계운영', oth:'그 외 직렬'};
 function hrSide(L){ const n=L.reduce((a,x)=>a+x[1],0); return n?`<b>${n}명</b> (${L.map(([k,v])=>esc(k)+(v>1?' '+v:'')).join(', ')})`:'<b>0명</b>'; }
+function hrRows(h, gs, named){
+  return ['IN','OUT'].map((t,k)=>{ const L=gs.filter(g=>h[g][k].length); return [t, L.length?L.map(g=>(named?esc(HR_G[g])+' ':'')+hrSide(h[g][k])).join('<br>'):'<b>0명</b>']; });
+}
 function hrHtml(i, both){
   const h=HR[i.n]; if(!h) return '';
   const gs=(both?['adm','fac','oth']:[S.mode,...['adm','fac','oth'].filter(g=>g!==S.mode)]).filter(g=>h[g]);
   if(!gs.length) return '';
-  const part=g=>`${both||gs.length>1?esc(HR_G[g])+' · ':''}IN ${hrSide(h[g][0])} · OUT ${hrSide(h[g][1])}`;
-  return `<div class="works"><p><span class="tk">발령</span>${gs.map(part).join('<br>')}</p></div>`;
+  return `<div class="works hrw">${hrRows(h,gs,both||gs.length>1).map(([t,b])=>`<p><span class="tk">발령 ${t}</span><span>${b}</span></p>`).join('')}</div>`;
 }
 function worksHtml(i){
   if(!hasWorksData(i)) return '';
@@ -1947,7 +1952,7 @@ function compareHtml(list){
     ['남녀공학', i=>NB[i.n]?{c:'남녀공학',m:'남학교',f:'여학교'}[NB[i.n]]:'—', {skipIfAllEmpty:true}],
     ['교육행정·사무운영', i=>i.adm.length?i.adm.map(p=>`<span class="cslot">${esc(p.g)}${p.p?' '+esc(p.p):''} <small>${esc(p.r||'')}</small></span>`).join(''):'—'],
     ['시설관리 등 결원', i=>i.fac?`${i.fac}명${i.facR.length?`<small>${esc(i.facR.join(', '))}</small>`:''}`:'—'],
-    ['1. 1.자 발령', i=>{const h=HR[i.n]; return h?Object.keys(HR_G).filter(g=>h[g]).map(g=>`${HR_G[g]}: IN ${hrSide(h[g][0])} · OUT ${hrSide(h[g][1])}`).join('<br>'):'—';}, {skipIfAllEmpty:true}],
+    ['1. 1.자 발령', i=>{const h=HR[i.n]; return h?hrRows(h,Object.keys(HR_G).filter(g=>h[g]),true).map(([t,b])=>`<b>${t}</b><br>${b}`).join('<br>'):'—';}, {skipIfAllEmpty:true}],
     ['시설공사', i=>hasWorksData(i)?worksSummary(i):'—'],
     ['그 외 직렬', i=>i.oth.length?i.oth.map(p=>`<span class="cslot">${esc(p.g)} ${esc(p.j)}${p.r?` <small>${esc(p.r)}</small>`:''}</span>`).join(''):'—', {skipIfAllEmpty:true}],
     ['학급', i=>CLS[i.n]?`${CLS[i.n].t}학급`:'—', {val:i=>CLS[i.n]?CLS[i.n].t:null}],
