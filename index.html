@@ -793,7 +793,10 @@ aside.side{display:grid;gap:14px;position:sticky;top:calc(env(safe-area-inset-to
 .mapbox{position:relative}
 .mappanel{position:absolute;z-index:1100;top:10px;right:10px;bottom:10px;width:320px;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:0 6px 24px rgb(0 0 0 / .22)}
 .mappanel .card{border:0;padding:14px 14px 8px}
-.mappanel .card-top{padding-right:30px}
+.tocard{display:inline-flex;align-items:center;gap:5px;margin:10px 0 0 14px;min-height:34px;padding:4px 13px 4px 10px;border:1px solid var(--accent);border-radius:999px;background:var(--surface);color:var(--accent);font-size:13px;font-weight:700}
+.tocard svg{width:15px;height:15px;flex:none}
+.tocard:hover{background:var(--sunk)}
+.card.back{outline:3px solid var(--accent);outline-offset:2px}
 .mpclose{position:sticky;top:6px;float:right;margin:6px 6px -36px 0;z-index:2;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:20px;line-height:1;display:grid;place-items:center}
 .mpclose:hover{border-color:var(--ink)}
 @media (max-width:700px){.mappanel{top:auto;left:8px;right:8px;bottom:8px;width:auto;max-height:66%}}
@@ -1727,7 +1730,7 @@ function openPanel(i,m){
   if(!i) return;
   if(panelMarker) markSel(panelMarker,false);
   panelInst=i.n; panelMarker=m;
-  $('#mapPanelBody').innerHTML=popupFor(i);
+  $('#mapPanelBody').innerHTML=`<button type="button" class="tocard" data-n="${esc(i.n)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>카드로 돌아가기</button>`+popupFor(i);
   $('#mapPanel').hidden=false; $('#mapPanel').scrollTop=0;
   markSel(m,true);
   if(KM&&m){ kPanTo(m); return; }
@@ -1788,6 +1791,18 @@ document.addEventListener('click',e=>{
   const m=markers[b.dataset.n]; if(!m) return;
   $('#map').scrollIntoView({behavior:'smooth',block:'center'});
   cluster.zoomToShowLayer(m,()=>openPanel(DATA.find(x=>x.n===b.dataset.n),m));
+});
+
+// 지도 정보창 → 목록의 같은 기관 카드로
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.tocard'); if(!b) return;
+  const s=[...document.querySelectorAll('#cards .star')].find(x=>x.dataset.n===b.dataset.n), c=s&&s.closest('.card'); if(!c) return;
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, head=document.querySelector('header.top');
+  c.style.scrollMarginTop=((head?head.offsetHeight:0)+14)+'px';
+  c.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'});
+  c.classList.remove('back'); void c.offsetWidth; c.classList.add('back');
+  setTimeout(()=>c.classList.remove('back'),3200);
+  const l=c.querySelector('.locate'); if(l) l.focus({preventScroll:true});
 });
 
 /* ---------- 카드 ---------- */
